@@ -44,7 +44,7 @@ test.describe('Typewise knowledge-based AI response workflow', () => {
 
   test('creates one text knowledge source for laptop repair policy', async ({ page }) => {
     const { typewiseAuthUrl } = getEnv();
-    const sourceName = `${laptopRepairWarrantyPolicy.sourceName} - ${Date.now()}`;
+    const sourceName = `Laptop Policy ${Date.now().toString().slice(-8)}`;
     const createdSourceNames = [sourceName];
 
     await page.goto(typewiseAuthUrl, { waitUntil: 'domcontentloaded' });
@@ -63,6 +63,7 @@ test.describe('Typewise knowledge-based AI response workflow', () => {
       });
 
       await expect(knowledgeSourcesPage.sourceName(sourceName)).toBeVisible({ timeout: 30_000 });
+      await knowledgeSourcesPage.waitForSourceReady(sourceName, 90_000);
     } finally {
       await cleanupKnowledgeSources(page, createdSourceNames);
     }
@@ -70,7 +71,7 @@ test.describe('Typewise knowledge-based AI response workflow', () => {
 
   test('creates one text knowledge source for desktop repair policy', async ({ page }) => {
     const { typewiseAuthUrl } = getEnv();
-    const sourceName = `${desktopRepairWarrantyPolicy.sourceName} - ${Date.now()}`;
+    const sourceName = `Desktop Policy ${Date.now().toString().slice(-8)}`;
     const createdSourceNames = [sourceName];
 
     await page.goto(typewiseAuthUrl, { waitUntil: 'domcontentloaded' });
@@ -89,6 +90,7 @@ test.describe('Typewise knowledge-based AI response workflow', () => {
       });
 
       await expect(knowledgeSourcesPage.sourceName(sourceName)).toBeVisible({ timeout: 30_000 });
+      await knowledgeSourcesPage.waitForSourceReady(sourceName, 90_000);
     } finally {
       await cleanupKnowledgeSources(page, createdSourceNames);
     }

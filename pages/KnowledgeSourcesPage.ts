@@ -100,6 +100,20 @@ class KnowledgeSourcesPage {
     return this.page.getByText(title, { exact: true }).first();
   }
 
+  async waitForSourceReady(title, timeout = 90_000) {
+    const sourceRow = this.sourceRow(title);
+
+    await sourceRow.waitFor({ state: 'visible', timeout });
+    await sourceRow.getByText('Ready', { exact: true }).waitFor({ state: 'visible', timeout });
+  }
+
+  specificDeleteButtonForRow(sourceRow) {
+    return sourceRow
+      .locator('button[aria-label*="delete" i], button[title*="delete" i], button[aria-label*="trash" i], button[title*="trash" i]')
+      .or(sourceRow.getByRole('button', { name: /delete|trash|remove/i }))
+      .first();
+  }
+
   async waitForNavigationShell() {
     await this.navigationShell().waitFor({ state: 'visible', timeout: 60_000 });
   }
